@@ -5,6 +5,12 @@ Generate at 16:9, at least 1600 px wide, PNG. Save each to `assets/figures/<file
 STYLE ANCHOR (paste this before every prompt, same wording every time)
 Flat vector technical illustration for a printed field manual. Palette: ink navy #16222d line work on warm porcelain off-white #f6f3ec, one accent color glaze teal #1c7a8a used sparingly, safety orange #d94f2b only where a hazard is shown. Consistent 2px line weight, simple geometric shapes, generous white space, no gradients, no shadows, no photorealism, no text or numbers anywhere, no people unless the prompt asks for hands. Subject centered, 16:9 landscape, clean edges, nothing cropped. Style reference: modern safety-manual pictograms, Swiss instructional diagrams.
 
+## Status
+
+Done (Dec 29): 02, 03, 05, 07, 08, 09, 11, tech-test-pattern, tech-six-controls.  
+Still to generate: **01-inspection**, **04-repairs**, **06-primer**.  
+Rejected: second water-break variant with hands (check marks reversed).
+
 ## Order of work
 
 1. Generate `03-cleaning.png` (the water-break test) first and send it for a style check.

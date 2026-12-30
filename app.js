@@ -24,8 +24,11 @@
   };
 
   /* ---------- figure slot with Gemini prompt ---------- */
+  const HAVE = new Set(['02-protection','03-cleaning','05-final-prep','07-topcoat','08-finish-inspection','09-cure-cleanup','11-customer','tech-test-pattern','tech-six-controls']);
+  const figSrc = name => HAVE.has(name) ? `assets/figures/${name}.jpg` : null;
   function slot(fig, img){
     if (!fig) return null;
+    img = img || fig.img || null;
     const pre = el('pre', {class:'hidden'}, fig.prompt);
     const btn = el('button', {class:'prompt-btn', onclick: () => {
       pre.classList.toggle('hidden'); btn.textContent = pre.classList.contains('hidden') ? 'image prompt' : 'hide prompt';
@@ -91,7 +94,7 @@
       s.tip ? el('div', {class:'tip'}, el('b', {}, 'Field tip. '), s.tip, s.tipAdded ? tag('added') : null) : null)));
 
     const aside = el('div', {class:'aside'},
-      slot(p.fig, null),
+      slot(p.fig, figSrc(String(p.n).padStart(2,'0')+'-'+p.slug)),
       el('div', {class:'watch'}, el('h4', {html: icon.warn + ' What to watch for'}),
         el('ul', {}, p.watch.map(w => typeof w === 'string' ? el('li', {}, w) : el('li', {}, w.t, w.added ? tag('added') : null)))),
       p.photos.length ? el('div', {class:'photos'}, el('h4', {html: icon.cam + ' Required photos'}), el('ul', {}, p.photos.map(x => el('li', {}, x)))) : null,
@@ -157,6 +160,7 @@
     v.append(el('section', {class:'block'}, el('div', {class:'wrap'},
       el('div', {class:'sec-head'}, el('div', {}, el('div', {class:'eyebrow'}, 'Six controls'), el('h2', {}, 'What your hands decide')),
         el('p', {}, 'Each one has a number, a reason, and a drill. Numbers are starting points for turbine HVLP with the kit coatings; the coating TDS overrides them.')),
+      slot({img:figSrc('tech-six-controls'), cap:'The six controls on one pass: distance, angle, travel, overlap, trigger, wet edge', prompt:'(see assets/PROMPTS.md)'}, null),
       el('div', {class:'ctrl-grid'}, T.controls.map((c,i) => el('div', {class:'ctrl'},
         el('div', {class:'ctrl-head'}, el('span', {class:'idx'}, String(i+1).padStart(2,'0')), el('h3', {}, c.k), el('span', {class:'num'}, c.n)),
         el('p', {}, c.body),
@@ -164,7 +168,7 @@
 
     v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
       el('div', {class:'panel'}, el('h3', {}, T.setup.h), el('ul', {class:'plain'}, T.setup.items.map(x => el('li', {}, x))),
-        slot({cap:'Reading the test pattern: good, fluid-heavy, tails, split', prompt:'Flat vector instructional illustration, navy on warm off-white with one teal accent, four spray-pattern shapes in a row as if sprayed on paper: a clean even vertical cigar shape, a shape heavy in the center and thin at the ends, a shape with spattered tails at top and bottom, and a split shape heavy at both ends and thin in the middle. No text, no people, consistent line weight, no gradients.'}, null)),
+        slot({img:figSrc('tech-test-pattern'), cap:'Reading the test pattern: good, fluid-heavy, tails, split', prompt:'Flat vector instructional illustration, navy on warm off-white with one teal accent, four spray-pattern shapes in a row as if sprayed on paper: a clean even vertical cigar shape, a shape heavy in the center and thin at the ends, a shape with spattered tails at top and bottom, and a split shape heavy at both ends and thin in the middle. No text, no people, consistent line weight, no gradients.'}, null)),
       el('div', {class:'panel'}, el('h3', {}, T.sequence.h), el('p', {class:'muted'}, T.sequence.intro),
         el('ol', {class:'seq'}, T.sequence.steps.map(([h,d]) => el('li', {}, el('b', {}, h), el('span', {}, d)))))))));
 
@@ -261,7 +265,7 @@
         el('ul', {}, el('li', {}, el('b', {}, 'Suction-cup bath mats.'), ' They pull the finish off. Ask us about a built-in anti-slip floor instead.'), el('li', {}, el('b', {}, 'Dripping faucets.'), ' A constant drip wears a spot through. Report leaks right away.'), el('li', {}, el('b', {}, 'Dropped objects, cans and sharp tools.'), ' Chips can be repaired; call before they spread.'), el('li', {}, el('b', {}, 'Failed caulk.'), ' Water behind the finish lifts it. Recaulk when it cracks.')),
         el('h3', {style:'margin-top:20px'}, 'Questions or concerns'),
         el('p', {class:'muted'}, 'Contact the supervisor listed on your job card. Photos help.'))),
-      slot({cap:'Care card pictograms', prompt: G.phases[10].fig.prompt}, null))));
+      slot({img:figSrc('11-customer'), cap:'Care card pictograms', prompt: G.phases[10].fig.prompt}, null))));
     return v;
   }
 
