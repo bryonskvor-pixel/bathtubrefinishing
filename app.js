@@ -24,7 +24,7 @@
   };
 
   /* ---------- figure slot with Gemini prompt ---------- */
-  const HAVE = new Set(['02-protection','03-cleaning','05-final-prep','07-topcoat','08-finish-inspection','09-cure-cleanup','11-customer','tech-test-pattern','tech-six-controls']);
+  const HAVE = new Set(['01-inspection','04-repairs','06-primer','02-protection','03-cleaning','05-final-prep','07-topcoat','08-finish-inspection','09-cure-cleanup','11-customer','tech-test-pattern','tech-six-controls']);
   const figSrc = name => HAVE.has(name) ? `assets/figures/${name}.jpg` : null;
   function slot(fig, img){
     if (!fig) return null;

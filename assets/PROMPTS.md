@@ -7,8 +7,7 @@ Flat vector technical illustration for a printed field manual. Palette: ink navy
 
 ## Status
 
-Done (Dec 29): 02, 03, 05, 07, 08, 09, 11, tech-test-pattern, tech-six-controls.  
-Still to generate: **01-inspection**, **04-repairs**, **06-primer**.  
+Done (Dec 29): all twelve.  
 Rejected: second water-break variant with hands (check marks reversed).
 
 ## Order of work
@@ -18,8 +17,6 @@ Rejected: second water-break variant with hands (check marks reversed).
 3. Keep the seed or reference image if Gemini offers one, and reuse it.
 
 ## Prompts
-
-(Remaining: Phase 1, Phase 4, Phase 6. The others are done.)
 
 ### Phase 1: Initial Job Inspection
 
