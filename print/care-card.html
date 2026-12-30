@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care Card · Refinishing Field Guide</title>
+<link rel="stylesheet" href="print.css">
+<style>
+@page{size:6in 4in;margin:0}
+.sheet{width:6in;height:4in}
+/* front */
+.front .pad{display:grid;grid-template-rows:auto 1fr auto;gap:.1in}
+.front h1{font-size:30pt;letter-spacing:.005em;color:var(--ink)}
+.front h1 span{color:var(--glaze)}
+.front .rts{background:var(--ink);color:var(--paper);border-radius:8px;padding:.14in .18in;display:grid;grid-template-columns:1fr auto;gap:.1in;align-items:center}
+.front .rts .eyebrow{color:var(--brass)}
+.front .rts .big{font-family:var(--display);font-size:15pt;text-transform:uppercase;line-height:1.05;margin-top:2px}
+.front .rts .when{display:flex;gap:.1in}
+.front .rts .slot{background:var(--paper);color:var(--ink);border-radius:5px;padding:.06in .1in;min-width:1.05in}
+.front .rts .slot .k{font-family:var(--mono);font-size:6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.front .rts .slot .l{height:.22in;border-bottom:1px solid var(--ink-3)}
+.front .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:.2in;font-size:7.5pt;color:var(--ink-2)}
+.front .stripe{position:absolute;left:0;top:0;bottom:0;width:.12in;background:linear-gradient(var(--glaze),var(--ink))}
+/* back */
+.back .pad{display:grid;grid-template-rows:auto 1fr auto;gap:.08in}
+.back h2{font-size:14pt;color:var(--ink)}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.06in .12in}
+.ic{display:grid;grid-template-columns:.62in 1fr;gap:.06in;align-items:center}
+.ic img{width:.62in;height:.62in;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.ic b{font-family:var(--display);font-size:9.5pt;text-transform:uppercase;display:block;line-height:1;letter-spacing:.02em}
+.ic.no b{color:var(--safety)}
+.ic p{font-size:6.8pt;color:var(--ink-2);line-height:1.25;margin-top:2px}
+.back .foot{display:grid;grid-template-columns:1fr 1fr;gap:.15in;align-items:end;font-size:7pt;border-top:1px solid var(--line);padding-top:.06in}
+</style>
+</head>
+<body>
+<div class="toolbar"><b>Care card · 6 × 4 in postcard</b><span class="sp"></span>
+  <button class="lang on" data-l="en">English</button><button class="lang" data-l="es">Español</button>
+  <button class="primary" id="printbtn">Print</button><a href="../index.html#printouts">Back to guide</a></div>
+<div class="sheet-wrap">
+  <div class="note">Print on 6 × 4 in postcard stock, double-sided, flip on the short edge. At a print shop ask for 14 pt matte cover, full bleed not required. Write the return-to-service date and time by hand before leaving it in the bathroom.</div>
+  <div class="label">Front</div>
+  <section class="sheet front"><div class="stripe"></div><div class="pad" style="padding-left:.42in">
+    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M5 11V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
+      <span><b>Finite Reimaging</b><small class="lang-en">Refinished today · please read</small><small class="lang-es">Reacabada hoy · por favor lea</small></span></div>
+    <div>
+      <h1 class="lang-en">This tub was<br>refinished <span>today.</span></h1>
+      <h1 class="lang-es">Esta tina fue<br>reacabada <span>hoy.</span></h1>
+      <p class="lang-en" style="font-size:8.5pt;color:var(--ink-2);margin-top:.08in;max-width:4.2in">The new surface needs time to harden. Please do not use the tub, run water into it, or place anything in it until the time below. After that, it is ready for normal use.</p>
+      <p class="lang-es" style="font-size:8.5pt;color:var(--ink-2);margin-top:.08in;max-width:4.2in">La superficie nueva necesita tiempo para endurecer. Por favor no use la tina, no le abra el agua ni ponga nada adentro hasta la hora indicada abajo. Después de eso, está lista para uso normal.</p>
+    </div>
+    <div class="rts">
+      <div><div class="eyebrow lang-en">Ready for use</div><div class="eyebrow lang-es">Lista para usar</div>
+        <div class="big lang-en">Do not use before</div><div class="big lang-es">No usar antes de</div></div>
+      <div class="when">
+        <div class="slot"><div class="k lang-en">Date</div><div class="k lang-es">Fecha</div><div class="l"></div></div>
+        <div class="slot"><div class="k lang-en">Time</div><div class="k lang-es">Hora</div><div class="l"></div></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="lang-en">Care instructions on the back. Questions: ask the front desk, or the technician's supervisor listed there.</span>
+      <span class="lang-es">Instrucciones de cuidado al reverso. Preguntas: pregunte en recepción, o al supervisor del técnico indicado ahí.</span>
+      <span class="mono" style="font-size:6.5pt;color:var(--ink-3);white-space:nowrap">finite · care card</span>
+    </div>
+  </div></section>
+
+  <div class="label">Back</div>
+  <section class="sheet back"><div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <h2 class="lang-en">Caring for your refinished tub</h2><h2 class="lang-es">Cuidado de su tina reacabada</h2>
+      <span class="eyebrow lang-en">Keeps the finish like new for years</span><span class="eyebrow lang-es">Mantiene el acabado como nuevo por años</span>
+    </div>
+    <div class="icons">
+      <div class="ic"><img src="../assets/icons/cure-time.png" alt=""><div><b class="lang-en">Wait for the time</b><b class="lang-es">Espere la hora</b><p class="lang-en">No water, no use, until the date and time on the front.</p><p class="lang-es">Sin agua, sin uso, hasta la fecha y hora del frente.</p></div></div>
+      <div class="ic"><img src="../assets/icons/approved-cleaner.png" alt=""><div><b class="lang-en">Gentle cleaners</b><b class="lang-es">Limpiadores suaves</b><p class="lang-en">Non-abrasive liquid cleaner, soft cloth or sponge. Rinse after.</p><p class="lang-es">Limpiador líquido no abrasivo, paño suave o esponja. Enjuague después.</p></div></div>
+      <div class="ic no"><img src="../assets/icons/no-abrasive.png" alt=""><div><b class="lang-en">No scouring</b><b class="lang-es">Sin fibras</b><p class="lang-en">No powders, abrasive pads, or bleach soaks. They dull and scratch.</p><p class="lang-es">Sin polvos, fibras abrasivas ni remojos con cloro. Opacan y rayan.</p></div></div>
+      <div class="ic no"><img src="../assets/icons/no-suction-mat.png" alt=""><div><b class="lang-en">No suction mats</b><b class="lang-es">Sin tapetes de ventosas</b><p class="lang-en">Suction cups pull the finish off. The floor has built-in grip instead.</p><p class="lang-es">Las ventosas arrancan el acabado. El piso tiene textura antiderrapante integrada.</p></div></div>
+      <div class="ic"><img src="../assets/icons/fix-drips.png" alt=""><div><b class="lang-en">Report drips</b><b class="lang-es">Reporte goteos</b><p class="lang-en">A dripping faucet wears a spot through. Tell the front desk.</p><p class="lang-es">Una llave que gotea desgasta un punto. Avise en recepción.</p></div></div>
+      <div class="ic"><img src="../assets/icons/caulk.png" alt=""><div><b class="lang-en">Watch the caulk</b><b class="lang-es">Vigile el sellador</b><p class="lang-en">Cracked caulk lets water behind the finish. Report it early.</p><p class="lang-es">Sellador agrietado deja pasar agua detrás del acabado. Repórtelo pronto.</p></div></div>
+    </div>
+    <div class="foot">
+      <div class="fill"><span class="k lang-en">Technician</span><span class="k lang-es">Técnico</span><span class="l"></span></div>
+      <div class="fill"><span class="k lang-en">Supervisor phone</span><span class="k lang-es">Tel. supervisor</span><span class="l"></span></div>
+    </div>
+  </div></section>
+</div>
+<script>
+  const setL = l => { document.documentElement.lang = l; document.querySelectorAll('.lang').forEach(b => b.classList.toggle('on', b.dataset.l === l)); try{localStorage.setItem('frfg-lang', l);}catch(e){} };
+  document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setL(b.dataset.l)));
+  try { if (localStorage.getItem('frfg-lang') === 'es') setL('es'); } catch(e){}
+  document.getElementById('printbtn').addEventListener('click', () => { try { window.print(); } catch(e) {} });
+</script>
+</body>
+</html>

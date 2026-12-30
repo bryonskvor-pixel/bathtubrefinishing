@@ -1,0 +1,51 @@
+/* Shared print-card styles. Each card page sets its own @page size. */
+@import url('../assets/fonts/fonts.css');
+:root{--paper:#f6f3ec;--card:#fffdf8;--ink:#16222d;--ink-2:#3b4954;--ink-3:#6b7780;--line:#d8d1c3;--glaze:#1c7a8a;--glaze-2:#e2f0f2;--brass:#a8894f;--brass-2:#f3ecdc;--safety:#d94f2b;--safety-2:#fbe9e2;--stop:#b3261e;
+  --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{background:#cfc9bd;font-family:var(--body);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-3)}
+
+/* screen chrome */
+.toolbar{position:sticky;top:0;z-index:5;background:#16222d;color:#f6f3ec;display:flex;align-items:center;gap:14px;padding:10px 18px;font-size:13px}
+.toolbar b{font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.toolbar .sp{flex:1}
+.toolbar button,.toolbar a{font:inherit;font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:#f6f3ec;border:1px solid #5a6b78;border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none}
+.toolbar button.primary{background:#1c7a8a;border-color:#1c7a8a}
+.toolbar .lang.on{background:#f6f3ec;color:#16222d;border-color:#f6f3ec}
+.sheet-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:28px 12px 60px}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4b5560;align-self:center}
+.note{max-width:620px;font-size:13px;color:#3b4954;background:#fffdf8;border:1px solid #d8d1c3;border-radius:8px;padding:12px 14px}
+
+/* a sheet is one printed side */
+.sheet{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18),0 20px 40px -20px rgba(0,0,0,.4);position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.sheet:last-of-type{page-break-after:auto;break-after:auto}
+.pad{position:absolute;inset:0;padding:.3in}
+
+/* brand bar */
+.brand{display:flex;align-items:center;gap:8px}
+.brand .mark{width:.3in;height:.3in;border-radius:5px;background:var(--ink);display:grid;place-items:center;color:var(--paper);flex-shrink:0}
+.brand .mark svg{width:70%;height:70%}
+.brand b{font-family:var(--display);font-size:12pt;text-transform:uppercase;letter-spacing:.04em;line-height:1;display:block}
+.brand small{display:block;font-family:var(--mono);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+
+/* fill-in lines */
+.fill{display:flex;align-items:baseline;gap:6px;font-size:8pt}
+.fill .k{font-family:var(--mono);font-size:6.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.fill .l{flex:1;border-bottom:1px solid var(--ink);min-height:12pt}
+.box{width:9pt;height:9pt;border:1.2pt solid var(--ink);border-radius:2px;display:inline-block;vertical-align:middle;flex-shrink:0}
+
+html:not([lang=es]) .lang-es{display:none!important}
+html[lang=es] .lang-en{display:none!important}
+
+@media print{
+  body{background:none}
+  .toolbar,.label,.note{display:none!important}
+  .sheet-wrap{display:block;padding:0;gap:0}
+  .sheet{box-shadow:none;margin:0}
+}

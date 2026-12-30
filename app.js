@@ -102,6 +102,29 @@
     return v;
   }
 
+  function printouts(){
+    const cards = [
+      { file:'print/care-card.html', size:'6 × 4 in postcard', title: t('Care card'), who: t('Left in every bathroom we refinish. Front: do-not-use-before date and time. Back: six care rules with pictograms, technician and supervisor line.'), paper: t('14 pt matte postcard stock, double-sided, short-edge flip.'), h: 4/6 },
+      { file:'print/safety-card.html', size:'5.5 × 8.5 in', title: t('Safety card'), who: t('Attached to every work order. Front: the three hard stops, the respirator rule, every-job rules. Back: emergency card filled in before the job, HF first aid, room handoff checks.'), paper: t('Half-letter, double-sided, long-edge flip. Two per letter sheet.'), h: 8.5/5.5 },
+      { file:'print/signoff-card.html', size:'5.5 × 8.5 in', title: t('Final sign-off card'), who: t('Attached to every work order. Front: job info and the 13-point finish inspection, signed on spray day. Back: 5 return-to-service checks, deficiencies, photo set, approval, signed after cure.'), paper: t('Half-letter, double-sided, long-edge flip.'), h: 8.5/5.5 },
+    ];
+    const v = el('div');
+    v.append(hero(t('Paper'), t('Print-outs'), t('Three cards that leave the site and go into the world: one stays in the bathroom, two ride with the work order. Each opens as its own print-ready page with an English/Spanish switch and a Print button. Print at 100%, no scaling.'), tag('added')));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'print-grid'}, cards.map(c => el('div', {class:'pcard'},
+      el('div', {class:'preview'}, el('iframe', {src: c.file, title: c.title, loading:'lazy', scrolling:'no', tabindex:'-1'})),
+      el('div', {class:'pbody'},
+        el('div', {class:'eyebrow'}, c.size), el('h3', {}, c.title), el('p', {}, c.who), el('p', {class:'muted', style:'font-size:.85rem'}, c.paper),
+        el('div', {style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px'}, el('a', {class:'btn', href:c.file, target:'_blank', rel:'noopener'}, t('Open and print'))))))))));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      panel(t('Printing tips'), el('ul', {class:'plain'},
+        el('li', {}, t('Open the card, pick the language, then Print. Set scale to 100% and paper size to match the card; turn off headers and footers.')),
+        el('li', {}, t('For a print shop: Print to PDF from the card page, send the PDF. Sizes are set in the file so the PDF comes out at the right dimensions.')),
+        el('li', {}, t('Care cards: order 250 at a time. They are the cheapest marketing the company does, and every guest reads one.')),
+        el('li', {}, t('Safety and sign-off cards: print on the truck printer as needed, or keep a stack of 50 in each kit.')))),
+      panel(t('Why paper'), el('p', {}, t('A phone in a wet bathroom with gloves on is not a great place to sign anything. The cards carry the four things that have to survive the job: the date the room can be used, who to call in an emergency, what was inspected, and who signed. The site is the reference; the cards are the record.')))))));
+    return v;
+  }
+
   /* ---------- views ---------- */
   function home(){
     const v = el('div');
@@ -334,7 +357,7 @@
   }
 
   /* ---------- router ---------- */
-  const routes = { home, products, technique, hazards, safety, etch, surrounds, antislip, supply, defects, qc, care };
+  const routes = { home, products, technique, hazards, safety, etch, surrounds, antislip, supply, defects, qc, care, printouts };
   const view = $('#view');
   function render(){
     const h = (location.hash || '#home').slice(1);

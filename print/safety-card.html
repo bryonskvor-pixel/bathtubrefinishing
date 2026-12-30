@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety Card · Refinishing Field Guide</title>
+<link rel="stylesheet" href="print.css">
+<style>
+@page{size:5.5in 8.5in;margin:0}
+.sheet{width:5.5in;height:8.5in}
+.pad{padding:.32in .34in}
+.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:.1in;margin-bottom:.14in}
+.head h1{font-size:24pt}
+.head .tag{font-family:var(--mono);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--safety);border:1px solid var(--safety);border-radius:4px;padding:3px 6px;white-space:nowrap}
+.stops{display:grid;gap:.08in;margin-bottom:.14in}
+.stop{display:grid;grid-template-columns:.78in 1fr;gap:.1in;align-items:start;border:1px solid var(--line);border-left:4px solid var(--safety);border-radius:6px;padding:.11in .12in;background:var(--card)}
+.stop .k{font-family:var(--display);font-size:18pt;font-weight:700;text-transform:uppercase;color:var(--safety);line-height:1}
+.stop b{font-family:var(--display);font-size:13pt;text-transform:uppercase;display:block;line-height:1.05}
+.stop p{font-size:8.2pt;color:var(--ink-2);margin-top:3px;line-height:1.32}
+.sec{margin-bottom:.16in}
+.sec h3{font-size:12.5pt;color:var(--glaze);margin-bottom:.04in;letter-spacing:.03em}
+.sec ul{margin:0;padding-left:.16in;font-size:8.2pt;color:var(--ink-2);line-height:1.36}
+.sec li{margin:2pt 0}
+.resp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.06in;margin-top:.04in}
+.resp div{border:1px solid var(--line);border-radius:6px;padding:.07in .09in;font-size:7.6pt;color:var(--ink-2);background:var(--card)}
+.resp b{font-family:var(--display);font-size:11.5pt;text-transform:uppercase;display:block;color:var(--ink);line-height:1}
+.resp .no b{color:var(--safety)}
+.resp .ok b{color:var(--glaze)}
+.foot{position:absolute;left:.34in;right:.34in;bottom:.26in;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.3pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-top:1px solid var(--line);padding-top:.06in}
+/* back */
+.emerg{background:var(--ink);color:var(--paper);border-radius:8px;padding:.16in .18in;margin-bottom:.16in}
+.emerg h2{font-size:17pt;color:var(--paper);margin-bottom:.12in}
+.emerg .grid{display:grid;grid-template-columns:1fr 1fr;gap:.13in .16in}
+.emerg .fill .k{color:#aab6bf}
+.emerg .fill .l{border-bottom-color:#8a98a3}
+.emerg .nums{display:grid;grid-template-columns:1fr 1fr;gap:.08in;margin-top:.1in;padding-top:.1in;border-top:1px solid #3b4954}
+.emerg .nums .eyebrow{color:var(--brass)}
+.emerg .nums b{font-family:var(--display);font-size:17pt;display:block;line-height:1;margin-top:2px}
+.hf{border:1.5px solid var(--stop);border-radius:6px;padding:.12in .14in;background:var(--safety-2);margin-bottom:.16in}
+.hf h3{font-size:12.5pt;color:var(--stop);margin-bottom:.04in}
+.hf ol{margin:0;padding-left:.18in;font-size:8.2pt;color:var(--ink-2);line-height:1.4}
+.hf li{margin:2pt 0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:.1in .16in;margin-top:.14in}
+.sec ul.checks{list-style:none;padding-left:0}
+.sec ul.checks li{display:flex;gap:6px;align-items:flex-start;margin:4pt 0}
+.sec ul.checks .box{margin-top:2pt}
+</style>
+</head>
+<body>
+<div class="toolbar"><b>Safety card · 5.5 × 8.5 in, two-sided</b><span class="sp"></span>
+  <button class="lang on" data-l="en">English</button><button class="lang" data-l="es">Español</button>
+  <button class="primary" id="printbtn">Print</button><a href="../index.html#printouts">Back to guide</a></div>
+<div class="sheet-wrap">
+  <div class="note">Half-letter, double-sided, flip on the long edge. Print two per letter sheet and cut, or order as 5.5 × 8.5 cards. One per work order; the back is filled in by hand at the start of the job and stays with the paperwork.</div>
+  <div class="label">Front</div>
+  <section class="sheet"><div class="pad">
+    <div class="head">
+      <div><div class="brand" style="margin-bottom:.08in"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M5 11V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span><span><b>Finite Reimaging</b><small class="lang-en">Refinishing field guide</small><small class="lang-es">Guía de campo de reacabado</small></span></div>
+        <h1 class="lang-en">Safety card</h1><h1 class="lang-es">Tarjeta de seguridad</h1></div>
+      <span class="tag lang-en">Read before every job</span><span class="tag lang-es">Lea antes de cada trabajo</span>
+    </div>
+
+    <div class="stops">
+      <div class="stop"><span class="k lang-en">Air</span><span class="k lang-es">Aire</span><div><b class="lang-en">No exhaust, no spray.</b><b class="lang-es">Sin extracción, no se rocía.</b>
+        <p class="lang-en">Exhaust ducted outdoors, room under negative pressure, HVAC return sealed, door sealed. Corridor stays odor-free or spraying stops.</p>
+        <p class="lang-es">Extracción con ducto al exterior, cuarto en presión negativa, retorno del aire sellado, puerta sellada. El pasillo se mantiene sin olor o el rocío se detiene.</p></div></div>
+      <div class="stop"><span class="k lang-en">Mix</span><span class="k lang-es">Mezcla</span><div><b class="lang-en">Measure. Never eyeball.</b><b class="lang-es">Mida. Nunca a ojo.</b>
+        <p class="lang-en">Primer 1:1, 15 min induction. Topcoat 1:1, 10 to 15 min induction, 3 coats, 20 min between. Marked cups, every time.</p>
+        <p class="lang-es">Primer 1:1, 15 min de inducción. Acabado 1:1, 10 a 15 min de inducción, 3 manos, 20 min entre manos. Vasos marcados, cada vez.</p></div></div>
+      <div class="stop"><span class="k lang-en">Acid</span><span class="k lang-es">Ácido</span><div><b class="lang-en">Acid etch is stop-and-call.</b><b class="lang-es">El grabado ácido es parar y llamar.</b>
+        <p class="lang-en">The kit etch is hydrofluoric acid. Not part of the standard process. Porcelain is sanded dull and bonded. Supervisor authorizes any exception in writing.</p>
+        <p class="lang-es">El grabador del kit es ácido fluorhídrico. No es parte del proceso estándar. La porcelana se lija a mate y se adhiere. El supervisor autoriza cualquier excepción por escrito.</p></div></div>
+    </div>
+
+    <div class="sec">
+      <h3 class="lang-en">Respirator rule</h3><h3 class="lang-es">Regla del respirador</h3>
+      <div class="resp">
+        <div class="no"><b class="lang-en">Half-mask</b><b class="lang-es">Media cara</b><span class="lang-en">Cleaning, sanding, masking only. Never for spraying 2K.</span><span class="lang-es">Solo limpieza, lijado, enmascarado. Nunca para rociar 2K.</span></div>
+        <div class="ok"><b class="lang-en">Full-face OV/P100</b><b class="lang-es">Cara completa OV/P100</b><span class="lang-en">Minimum for primer and topcoat. Fit-tested. Cartridges on schedule.</span><span class="lang-es">Mínimo para primer y acabado. Con prueba de ajuste. Cartuchos en calendario.</span></div>
+        <div class="ok"><b class="lang-en">PAPR / supplied air</b><b class="lang-es">PAPR / aire suministrado</b><span class="lang-en">Preferred. Required if the exposure assessment says so.</span><span class="lang-es">Preferido. Obligatorio si la evaluación de exposición lo indica.</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3 class="lang-en">Every job</h3><h3 class="lang-es">Cada trabajo</h3>
+      <ul class="lang-en"><li>Nitrile gloves always. Goggles when the respirator is not full-face. Coveralls to spray.</li><li>No pilot lights, no smoking, no heaters. Solvent rags in a sealed metal can, outside.</li><li>No spraying alone. Check in with the supervisor at start and end of spray.</li><li>Any tech can stop work for a safety reason. No penalty, ever.</li><li>Methylene chloride strippers are banned. An old can gets disposed of, not used up.</li><li>Older porcelain may carry lead: dust extraction on, respirator on, HEPA and wet wipe to clean.</li></ul>
+      <ul class="lang-es"><li>Guantes de nitrilo siempre. Goggles cuando el respirador no sea de cara completa. Overol para rociar.</li><li>Sin pilotos, sin fumar, sin calentadores. Trapos con solvente en lata metálica sellada, afuera.</li><li>No se rocía solo. Reporte al supervisor al inicio y al final del rocío.</li><li>Cualquier técnico puede parar el trabajo por seguridad. Sin castigo, nunca.</li><li>Los removedores con cloruro de metileno están prohibidos. Una lata vieja se desecha, no se termina.</li><li>La porcelana antigua puede tener plomo: extracción encendida, respirador puesto, HEPA y trapo húmedo para limpiar.</li></ul>
+    </div>
+    <div class="foot"><span class="lang-en">Finite Reimaging · Safety card · v0.2</span><span class="lang-es">Finite Reimaging · Tarjeta de seguridad · v0.2</span><span class="lang-en">Full guide: see work order link</span><span class="lang-es">Guía completa: ver enlace en la orden</span></div>
+  </div></section>
+
+  <div class="label">Back</div>
+  <section class="sheet"><div class="pad">
+    <div class="emerg">
+      <h2 class="lang-en">Emergency card · fill in before you start</h2><h2 class="lang-es">Tarjeta de emergencia · llene antes de empezar</h2>
+      <div class="grid">
+        <div class="fill"><span class="k lang-en">Property</span><span class="k lang-es">Propiedad</span><span class="l"></span></div>
+        <div class="fill"><span class="k lang-en">Room</span><span class="k lang-es">Cuarto</span><span class="l"></span></div>
+        <div class="fill" style="grid-column:1/-1"><span class="k lang-en">Address</span><span class="k lang-es">Dirección</span><span class="l"></span></div>
+        <div class="fill" style="grid-column:1/-1"><span class="k lang-en">Nearest ER</span><span class="k lang-es">Urgencias más cercanas</span><span class="l"></span></div>
+        <div class="fill"><span class="k lang-en">Supervisor</span><span class="k lang-es">Supervisor</span><span class="l"></span></div>
+        <div class="fill"><span class="k lang-en">Phone</span><span class="k lang-es">Teléfono</span><span class="l"></span></div>
+        <div class="fill"><span class="k lang-en">Property engineer</span><span class="k lang-es">Ing. de la propiedad</span><span class="l"></span></div>
+        <div class="fill"><span class="k lang-en">Phone</span><span class="k lang-es">Teléfono</span><span class="l"></span></div>
+      </div>
+      <div class="nums">
+        <div><div class="eyebrow lang-en">Poison control</div><div class="eyebrow lang-es">Control de envenenamientos</div><b>1-800-222-1222</b></div>
+        <div><div class="eyebrow lang-en">Chemical emergency (INFOTRAC)</div><div class="eyebrow lang-es">Emergencia química (INFOTRAC)</div><b>1-800-535-5053</b></div>
+      </div>
+    </div>
+
+    <div class="hf">
+      <h3 class="lang-en">If hydrofluoric acid touches skin</h3><h3 class="lang-es">Si el ácido fluorhídrico toca la piel</h3>
+      <ol class="lang-en"><li>Flush with water at once. Remove contaminated clothing while flushing.</li><li>Apply calcium gluconate 2.5% gel and keep massaging it in. Reapply every 15 minutes.</li><li>Go to the ER now, even if it does not hurt yet. Pain can be delayed for hours.</li><li>Bring the SDS (NAP00041R). Tell them: hydrofluoric acid.</li></ol>
+      <ol class="lang-es"><li>Enjuague con agua de inmediato. Quite la ropa contaminada mientras enjuaga.</li><li>Aplique gel de gluconato de calcio 2.5% y siga frotándolo. Vuelva a aplicar cada 15 minutos.</li><li>Vaya a urgencias ahora, aunque todavía no duela. El dolor puede tardar horas.</li><li>Lleve la SDS (NAP00041R). Dígales: ácido fluorhídrico.</li></ol>
+    </div>
+
+    <div class="sec">
+      <h3 class="lang-en">Room handoff checks</h3><h3 class="lang-es">Revisiones de entrega del cuarto</h3>
+      <ul class="lang-en checks"><li><span class="box"></span> Front desk and chief engineer told: room, chemicals, return-to-service time. SDS set handed over.</li><li><span class="box"></span> Adjacent rooms sharing the bathroom wall blocked during spray and first 4 hours, or engineer sign-off recorded.</li><li><span class="box"></span> Smoke detector handled per property policy. Fire watch confirmed if disabled.</li><li><span class="box"></span> Door placard posted: wet coatings, do not enter, return-to-service date and time, contact.</li><li><span class="box"></span> Housekeeping card delivered: do not enter, do not run water, no mats.</li><li><span class="box"></span> Room returned only after cure period and a 30-minute closed-door odor check.</li></ul>
+      <ul class="lang-es checks"><li><span class="box"></span> Recepción y jefe de mantenimiento avisados: cuarto, químicos, hora de regreso a servicio. Juego de SDS entregado.</li><li><span class="box"></span> Cuartos vecinos que comparten pared del baño bloqueados durante el rocío y las primeras 4 horas, o firma del ingeniero registrada.</li><li><span class="box"></span> Detector de humo manejado según la política de la propiedad. Guardia contra incendios confirmada si se desactivó.</li><li><span class="box"></span> Letrero en la puerta: recubrimiento húmedo, no entrar, fecha y hora de regreso a servicio, contacto.</li><li><span class="box"></span> Tarjeta a limpieza entregada: no entrar, no abrir el agua, sin tapetes.</li><li><span class="box"></span> Cuarto devuelto solo después del periodo de curado y una revisión de olor de 30 minutos con la puerta cerrada.</li></ul>
+    </div>
+    <div class="sig">
+      <div class="fill"><span class="k lang-en">Technician</span><span class="k lang-es">Técnico</span><span class="l"></span></div>
+      <div class="fill"><span class="k lang-en">Date</span><span class="k lang-es">Fecha</span><span class="l"></span></div>
+    </div>
+    <div class="foot"><span class="lang-en">Attach to the work order</span><span class="lang-es">Adjuntar a la orden de trabajo</span><span>Finite Reimaging</span></div>
+  </div></section>
+</div>
+<script>
+  const setL = l => { document.documentElement.lang = l; document.querySelectorAll('.lang').forEach(b => b.classList.toggle('on', b.dataset.l === l)); try{localStorage.setItem('frfg-lang', l);}catch(e){} };
+  document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setL(b.dataset.l)));
+  try { if (localStorage.getItem('frfg-lang') === 'es') setL('es'); } catch(e){}
+  document.getElementById('printbtn').addEventListener('click', () => { try { window.print(); } catch(e) {} });
+</script>
+</body>
+</html>

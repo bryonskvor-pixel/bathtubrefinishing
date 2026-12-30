@@ -13,6 +13,10 @@ Company-wide training and standard-operating-procedure site for bathtub refinish
 - `ui.es.js` — Spanish UI strings, keyed by the English string. Missing keys fall back to English.
 - `styles.css` — design tokens and layout (light and dark)
 - `assets/photos/` — optimized field photos of the kit and finished work
+- `assets/figures/` — generated illustrations, one per slot (see `assets/PROMPTS.md`)
+- `assets/icons/` — care pictograms cropped from the Phase 11 illustration
+- `assets/fonts/` — self-hosted Barlow Condensed, Inter, JetBrains Mono (OFL, via fontsource)
+- `print/` — print-ready cards: `care-card.html` (6×4 postcard), `safety-card.html` and `signoff-card.html` (5.5×8.5, two-sided). Each has an EN/ES switch and a Print button; `@page` sizes are set so Print-to-PDF comes out at true size.
 
 Bilingual: EN/ES toggle in the header, remembered per browser. Pure static site. No build step. Open `index.html` or serve the folder.
 
