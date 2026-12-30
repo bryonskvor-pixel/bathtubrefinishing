@@ -318,6 +318,82 @@ window.GUIDE = {
     { name: "Ghosting", look: "Repair outline visible through the finish", cause: "Filler not cured before sanding, or repair not feathered flush", fix: "Sand, re-feather, prime the repair, recoat." },
   ],
 
+  /* Technique: the art. Numbers adapted from HVLP manufacturer manuals and
+     automotive refinish best practice, then translated to a tub. Confirm
+     distance and tip against the coating TDS; those override this page. */
+  technique: {
+    intro: "Prep decides whether the finish sticks. Technique decides whether anyone wants to look at it. Six things are under the tech's control from the moment the trigger is pulled, and every defect in the library traces back to one of them.",
+    controls: [
+      { k: "Distance", n: "6 to 8 in", body: "Turbine HVLP wants to be close. Spread your hand: thumb tip to pinky tip is about the right gap, and you can check it without looking away from the wet line. Too far and droplets dry in the air and land as sand (dry spray). Too close and the pattern narrows and piles up (runs).", drill: "Spray water on cardboard, hand-span away, then at arm's length. Watch the texture change." },
+      { k: "Angle", n: "90° always", body: "Gun perpendicular to the surface for the whole pass. The instinct is to swing the wrist in an arc, which puts the gun close in the middle and far at the ends: heavy center, dry edges, every time. Move your arm and your body, keep the wrist locked. On a curved tub wall that means your feet move.", drill: "Tape a pencil to the gun pointing forward. Spray a pass. If the pencil tip's distance to the wall changed, you arced." },
+      { k: "Speed", n: "about 1 ft / sec", body: "Steady. The pace of a slow handshake. Speed and distance trade off against each other: slower lays more material, faster lays less. Pick one speed and keep it for the whole tub, then change film build with the fluid knob, not your arm.", drill: "Count 'one-one-thousand' per foot of travel on a cardboard panel until it is automatic." },
+      { k: "Overlap", n: "50% minimum, 75% for the topcoat", body: "Aim the center of each pass at the edge of the last one. That is 50% and it is the floor. For the finish coat go tighter, closer to three-quarters, which is what hides striping on a glossy white surface where every lap line shows. Low overlap is the main cause of streaking and mottling.", drill: "Overlap ladder: five passes on paper, then step back. If you see stripes, your overlap is short." },
+      { k: "Trigger", n: "on after you start moving, off before you stop", body: "Start the arm moving off the edge of the work, pull the trigger as the gun reaches the surface, release it before the arm stops at the far side. Never trigger mid-stroke, never stop with the trigger down. That is where every corner run comes from.", drill: "Ten passes on cardboard. Any blob at either end means your timing is off." },
+      { k: "Wet edge", n: "keep it alive", body: "Each pass must land into a previous pass that is still wet. Work from the hardest area outward so you are never spraying into a dry edge, and watch the film at a 45° angle to the light: it should look like glass, not sugar, not syrup. On a white tub that is hard to see, so check each section for dry spots before moving on.", drill: "On paper, let a pass dry 60 seconds, then lap into it. You will see the line that makes a job look amateur." },
+    ],
+    setup: {
+      h: "Gun setup before the first pass",
+      items: [
+        "Tip: a 1.3 to 1.4 mm needle set is the usual starting point for solvent-borne tub coatings. The coating TDS wins; if Phillys publishes a size, use it.",
+        "Pattern test on masking paper, never on the tub. You want a long even cigar shape with soft edges.",
+        "Heavy in the middle, thin at the ends: too much fluid. Back the fluid knob off.",
+        "Tails or spatter at the ends: not enough atomizing air for the material, or material too thick. Check reduction and turbine filters.",
+        "Split pattern, heavy at both ends and thin in the middle: too much air or the fan too wide for the fluid. Narrow the fan or open fluid slightly.",
+        "Check air at the gun for moisture and oil before loading material. Water in the line is craters and blush.",
+        "Fan orientation: vertical fan for side-to-side passes on walls, horizontal fan for front-to-back passes on the floor.",
+      ],
+    },
+    sequence: {
+      h: "The tub sequence",
+      intro: "A tub is a box you stand inside of. Three rules: hard parts first, far side first, never lean over wet film.",
+      steps: [
+        ["Inside corners and tight curves", "Spray the inside corners and the drain radius first while you can still reach them cleanly. A short vertical pass aimed straight into each corner, then the walls will lap into it."],
+        ["Rim and ledge", "Horizontal passes around the rim. Light; the rim is where drips start."],
+        ["Back wall, then side walls", "Far wall first so you never reach across wet film. Side-to-side passes, top to bottom. Vertical walls get lighter passes than the floor because gravity is working against you."],
+        ["Rounded transitions", "Where wall meets floor. Perpendicular to the curve means your gun angle changes continuously; slow down and let the arm follow the radius."],
+        ["Floor", "Front-to-back passes with the fan turned horizontal. Start at the far end and back out. The floor can take the most material, and it is where the anti-slip goes on the last coat if specified."],
+        ["Drain and overflow", "Last. One light pass each. These are the places heavy build collects and cracks."],
+      ],
+    },
+    coats: {
+      h: "How many coats, how heavy",
+      rows: [
+        ["Crosslink III", "2 light coats, one horizontal, one vertical", "Turbine air dry about 2 min (label)"],
+        ["Epoxy primer", "1 to 2 coats, medium wet", "Topcoat within 10 to 15 min (label)"],
+        ["HSLD-5000 topcoat", "3 even coats; first a medium tack coat, then two full wet coats", "20 min tack between coats (label)"],
+      ],
+      note: "A coat is one complete pass set over the whole tub at your standard speed and overlap. It is not “until it looks covered.” Hiding comes from the third coat, not from slowing down on the first.",
+    },
+    reading: {
+      h: "Reading the film while it is wet",
+      items: [
+        ["Glass", "Smooth, even reflection at 45°. Correct. Keep going."],
+        ["Sugar", "Granular, dull. Dry spray: too far, too fast, or too much air. Close the distance."],
+        ["Syrup", "Thick reflection that sags when you look at a vertical wall. Too close, too slow, or triggered while stopped. Back off and move."],
+        ["Stripes", "Alternating gloss bands. Overlap too short. Tighten to 75% on the next coat."],
+        ["Craters appearing", "Fisheyes. Stop spraying. Contamination or oil in the air line. Fix the cause before the next coat or it gets worse."],
+      ],
+    },
+    drills: {
+      h: "Practice before the first paying tub",
+      items: [
+        "Cardboard box drill: spray the inside of a large box with water. It has every surface a tub has, including inside corners.",
+        "Distance drill: hand-span from the surface, eyes on the wet line, not the gun.",
+        "Trigger drill: ten passes on paper, no blobs at the ends.",
+        "Overlap ladder: five passes, no stripes.",
+        "Corner drill: inside corner of the box, no run in the seam.",
+        "Sign-off: a supervisor watches one full practice tub before a tech sprays a customer's tub alone.",
+      ],
+    },
+    sources: [
+      ["Titan Capspray Maxum Elite owner's manual", "distance by pattern size, trigger after starting the pass and release before it ends, gun at right angles, overlap"],
+      ["Titan HVLP manuals (ED series)", "50% overlap, move the arm not the wrist, trigger on and off each stroke"],
+      ["FenderBender, Best practices in spray techniques for solvent-borne coatings", "75% overlap standard, about 1 ft/sec travel, perpendicular gun, wet-line check at 45°, edge-in then center-out, defect causes"],
+      ["Zentek Coatings, fiberglass tub prep and coating", "1.3 to 1.4 mm tip as the starting point; hard areas first"],
+      ["Phillys product labels in the kit", "coat counts, flash and tack times"],
+    ],
+  },
+
   qc: {
     finish: [
       "Uniform coating color", "Consistent gloss throughout", "No visible runs or sags", "No fisheyes or contamination", "No exposed repair areas",

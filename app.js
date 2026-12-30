@@ -69,7 +69,7 @@
       el('div', {class:'sec-head'}, el('div', {}, el('div', {class:'eyebrow'}, 'Reference'), el('h2', {}, 'The rest of the kit')),
         el('p', {}, 'Everything a tech should be able to pull up in the room, on a phone, with gloves on.')),
       el('div', {class:'phasemap'},
-        [['#products','Product system','Mix ratios, flash, cure, read off the labels'],['#hazards','Hazard center','What can hurt you, and the rule for each'],['#defects','Defect library','Name it, find the cause, fix it'],['#qc','Final QC','18 points, split into finish and return-to-service'],['#care','Customer care','The handoff card'],['#phase-12','Job record','What closes a job']]
+        [['#technique','Spray technique','The six controls, the tub sequence, the drills'],['#products','Product system','Mix ratios, flash, cure, read off the labels'],['#hazards','Hazard center','What can hurt you, and the rule for each'],['#defects','Defect library','Name it, find the cause, fix it'],['#qc','Final QC','18 points, split into finish and return-to-service'],['#care','Customer care','The handoff card'],['#phase-12','Job record','What closes a job']]
         .map(([h,t,d]) => el('a', {href:h}, el('span', {class:'t'}, t), el('span', {class:'e', style:'margin-top:4px;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.82rem'}, d)))))));
     return v;
   }
@@ -84,7 +84,7 @@
         el('div', {style:'flex:1;min-width:260px'}, el('h2', {}, p.title), el('p', {class:'lede', style:'font-size:1.05rem;color:var(--ink-2);max-width:62ch'}, p.objective),
           el('div', {class:'meta'}, el('span', {}, `Est. ${p.est}`), el('span', {}, `${p.steps.length} step group${p.steps.length>1?'s':''}`), el('span', {}, `${p.photos.length} required photo${p.photos.length===1?'':'s'}`)))))));
 
-    const steps = el('div', {class:'steps'}, p.steps.map(s => el('div', {class:'step'},
+    const steps = el('div', {class:'steps'}, n===7 ? el('a', {href:'#technique', class:'tech-link'}, el('span', {class:'eyebrow'}, 'Before this phase'), el('b', {}, 'Read Spray Technique: the six controls →')) : null, p.steps.map(s => el('div', {class:'step'},
       el('h3', {}, s.h, s.added ? tag('added') : null),
       el('ul', {}, s.items.map(i => el('li', {}, i))),
       s.note ? el('div', {class:'note'}, s.note) : null,
@@ -146,6 +146,40 @@
       el('p', {class:'lede', style:'font-size:1.05rem;color:var(--ink-2);max-width:66ch'}, 'What it looks like, what usually caused it, and what to do. Nearly every defect on this page is a prep or technique problem, which is good news: those are fixable on the next job.'))));
     v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'def-grid'}, G.defects.map(d => el('div', {class:'def'},
       el('h3', {}, d.name), el('dl', {}, el('dt', {}, 'Looks like'), el('dd', {}, d.look), el('dt', {}, 'Usual cause'), el('dd', {}, d.cause), el('dt', {}, 'Fix'), el('dd', {}, d.fix))))))));
+    return v;
+  }
+
+  function technique(){
+    const T = G.technique; const v = el('div');
+    v.append(el('section', {class:'phase-hero'}, el('div', {class:'wrap'}, el('div', {class:'eyebrow'}, 'The art'), el('h2', {}, 'Spray technique'),
+      el('p', {class:'lede', style:'font-size:1.05rem;color:var(--ink-2);max-width:66ch'}, T.intro, tag('added')))));
+
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'},
+      el('div', {class:'sec-head'}, el('div', {}, el('div', {class:'eyebrow'}, 'Six controls'), el('h2', {}, 'What your hands decide')),
+        el('p', {}, 'Each one has a number, a reason, and a drill. Numbers are starting points for turbine HVLP with the kit coatings; the coating TDS overrides them.')),
+      el('div', {class:'ctrl-grid'}, T.controls.map((c,i) => el('div', {class:'ctrl'},
+        el('div', {class:'ctrl-head'}, el('span', {class:'idx'}, String(i+1).padStart(2,'0')), el('h3', {}, c.k), el('span', {class:'num'}, c.n)),
+        el('p', {}, c.body),
+        el('div', {class:'drill'}, el('b', {}, 'Drill. '), c.drill)))))));
+
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      el('div', {class:'panel'}, el('h3', {}, T.setup.h), el('ul', {class:'plain'}, T.setup.items.map(x => el('li', {}, x))),
+        slot({cap:'Reading the test pattern: good, fluid-heavy, tails, split', prompt:'Flat vector instructional illustration, navy on warm off-white with one teal accent, four spray-pattern shapes in a row as if sprayed on paper: a clean even vertical cigar shape, a shape heavy in the center and thin at the ends, a shape with spattered tails at top and bottom, and a split shape heavy at both ends and thin in the middle. No text, no people, consistent line weight, no gradients.'}, null)),
+      el('div', {class:'panel'}, el('h3', {}, T.sequence.h), el('p', {class:'muted'}, T.sequence.intro),
+        el('ol', {class:'seq'}, T.sequence.steps.map(([h,d]) => el('li', {}, el('b', {}, h), el('span', {}, d)))))))));
+
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      el('div', {class:'panel'}, el('h3', {}, T.coats.h),
+        el('table', {class:'tbl'}, el('thead', {}, el('tr', {}, el('th', {}, 'Product'), el('th', {}, 'Coats'), el('th', {}, 'Between coats'))),
+          el('tbody', {}, T.coats.rows.map(r => el('tr', {}, r.map(c => el('td', {}, c)))))),
+        el('div', {class:'note'}, T.coats.note)),
+      el('div', {class:'panel'}, el('h3', {}, T.reading.h),
+        el('dl', {class:'read'}, T.reading.items.map(([k,d]) => [el('dt', {}, k), el('dd', {}, d)])))))));
+
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      el('div', {class:'panel'}, el('h3', {}, T.drills.h), el('ul', {class:'plain'}, T.drills.items.map(x => el('li', {}, x)))),
+      el('div', {class:'panel'}, el('h3', {}, 'Where this comes from'), el('ul', {class:'plain src'}, T.sources.map(([s,d]) => el('li', {}, el('b', {}, s), ' ', el('span', {class:'muted'}, d)))),
+        el('p', {class:'muted', style:'font-size:.85rem;margin-top:12px'}, 'Next step for this page: film the crew lead spraying one tub, cut it to the six controls, and put the clips here. The best reference is our own best tech.'))))));
     return v;
   }
 
@@ -232,7 +266,7 @@
   }
 
   /* ---------- router ---------- */
-  const routes = { home, products, hazards, defects, qc, care };
+  const routes = { home, products, technique, hazards, defects, qc, care };
   const view = $('#view');
   function render(){
     const h = (location.hash || '#home').slice(1);
