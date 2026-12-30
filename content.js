@@ -7,7 +7,7 @@ window.GUIDE = {
   meta: {
     title: "Refinishing Field Guide",
     org: "Finite Reimaging",
-    version: "v0.2 draft",
+    version: "v0.3 draft",
     date: "December 2026",
   },
 
