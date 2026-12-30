@@ -112,27 +112,11 @@ window.UI_ES = {
   "Questions or concerns": "Preguntas o dudas", "Contact the supervisor listed on your job card. Photos help.": "Contacte al supervisor que aparece en su tarjeta de trabajo. Las fotos ayudan.",
   "Care card pictograms": "Pictogramas de la tarjeta de cuidado",
 
-  // v0.3 field tools: menu, search, job clock, step check-off
+  // v0.3: menu, search
   "Skip to content": "Saltar al contenido", "Pages": "Páginas", "Close": "Cerrar", "Search": "Buscar", "Search the guide": "Buscar en la guía",
   "fisheye, induction, caulk, HF, 36 hours…": "ojo de pez, inducción, sellador, HF, 36 horas…",
   "Searches phases, steps, products, hazards, defects, technique and QC in the language you are reading. Enter opens the first result.": "Busca en fases, pasos, productos, riesgos, defectos, técnica y control de calidad en el idioma que está leyendo. Enter abre el primer resultado.",
   "Nothing matched. Try one word, or the English name of a product.": "Nada coincidió. Pruebe una sola palabra, o el nombre del producto en inglés.",
   "Hard stop": "Parada obligatoria", "Step": "Paso", "Watch for": "Atención", "Product": "Producto", "Hazard": "Riesgo", "Defect": "Defecto", "Technique": "Técnica",
   "Care card, safety card, sign-off card": "Tarjeta de cuidado, de seguridad y de firma",
-  "Job clock": "Reloj del trabajo", "Job clock: a timer is done": "Reloj del trabajo: un temporizador terminó", "DONE": "LISTO",
-  "Start a timer": "Iniciar un temporizador", "Running": "En marcha", "Start": "Iniciar", "min": "min", "Custom minutes": "Minutos a la medida", "Custom timer": "Temporizador a la medida",
-  "Pot life, cure, anything else.": "Vida útil de la mezcla, curado, lo que sea.",
-  "Nothing running. Start one above when you mix, and stop guessing.": "Nada en marcha. Inicie uno arriba cuando mezcle, y deje de adivinar.",
-  "Done · tap × to dismiss": "Terminó · toque × para quitar", "Dismiss": "Quitar", "ends": "termina",
-  "Crosslink III dry": "Secado Crosslink III", "Primer induction": "Inducción del primer", "Topcoat induction": "Inducción del acabado", "Primer recoat window": "Ventana de repintado del primer", "Tack between coats": "Oreo entre manos", "Odor check, door closed": "Revisión de olor, puerta cerrada",
-  "label · turbine air": "etiqueta · aire de turbina", "best practice · 2K epoxy": "mejor práctica · epóxico 2K", "label · 10 to 15 min": "etiqueta · 10 a 15 min", "label · topcoat in 10 to 15 min": "etiqueta · acabado en 10 a 15 min", "label · HSLD-5000": "etiqueta · HSLD-5000", "return to service": "regreso a servicio",
-  "Return to service": "Regreso a servicio", "Return-to-service time →": "Hora de regreso a servicio →", "Last coat finished": "Última mano terminada", "Last coat finished just now": "La última mano terminó ahora mismo", "Cure method": "Método de curado",
-  "Water cure · 36 h (standard)": "Curado al agua · 36 h (estándar)", "Infrared cure · 3 h": "Curado infrarrojo · 3 h",
-  "Do not use before": "No usar antes de", "Copy": "Copiar", "Copied": "Copiado",
-  "Write this on the care card front, the door placard and the job record. The room is also not sold until a 30-minute closed-door odor check passes.": "Escriba esto en el frente de la tarjeta de cuidado, en el letrero de la puerta y en el registro del trabajo. El cuarto tampoco se vende hasta pasar una revisión de olor de 30 minutos con la puerta cerrada.",
-  "Checked steps, the QC checklist, timers and the return-to-service time live on this phone until the next job.": "Los pasos marcados, la lista de control, los temporizadores y la hora de regreso a servicio viven en este teléfono hasta el siguiente trabajo.",
-  "New job": "Nuevo trabajo",
-  "Start a new job? This clears every checked step, the QC checklist, all timers and the return-to-service time on this phone.": "¿Empezar un nuevo trabajo? Esto borra todos los pasos marcados, la lista de control, los temporizadores y la hora de regreso a servicio en este teléfono.",
-  "Tap a step to check it off. Saved on this phone until New job in the job clock.": "Toque un paso para marcarlo. Se guarda en este teléfono hasta Nuevo trabajo en el reloj del trabajo.",
-  "steps done": "pasos hechos",
 };
