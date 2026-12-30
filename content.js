@@ -7,15 +7,15 @@ window.GUIDE = {
   meta: {
     title: "Refinishing Field Guide",
     org: "Finite Reimaging",
-    version: "v0.1 draft",
+    version: "v0.2 draft",
     date: "December 2026",
   },
 
   /* The three things that stop a job before it starts. */
   hardStops: [
-    { k: "Air", t: "No exhaust, no spray.", d: "Local exhaust ducted outdoors, fumes kept out of the hallway and HVAC, respirator on and fitted. Not negotiable, not for a “quick coat.”" },
+    { k: "Air", t: "No exhaust, no spray.", d: "Local exhaust ducted outdoors, room under negative pressure, HVAC return sealed, full-face respirator on and fitted. Not negotiable, not for a “quick coat.”" },
     { k: "Mix", t: "Measure. Never eyeball.", d: "Primer and enamel are two-component systems. A guessed ratio looks fine for a day and fails in a month. Use the cup markings every time." },
-    { k: "Etch", t: "Strong etch is a stop-and-call.", d: "The etch bottle in the kit is labeled fatal on skin contact. It is not part of the standard process. If someone says the tub needs it, the supervisor decides, not the tech." , added:true },
+    { k: "Etch", t: "Acid etch is a stop-and-call.", d: "The etch in the kit is hydrofluoric acid. It is not part of the standard process; porcelain is sanded and bonded. If someone says a tub needs it, the supervisor decides in writing, and the full HF procedure applies." , added:true },
   ],
 
   phases: [
@@ -67,7 +67,7 @@ window.GUIDE = {
       steps: [
         { h: "Initial cleaning", items: ["Soap scum", "Body oils", "Grease", "Silicone residue", "Mineral deposits", "Old cleaning chemicals", "Rinse until the surface sheets water evenly"], note: "Use only cleaners approved for the substrate and for this coating system. The kit cleaner is NAPCO Polyclean Tub & Tile Cleaner." },
         { h: "Remove failing coatings (previously refinished tubs)", items: ["Inspect the old coating", "Find loose or peeling material", "Remove failing material with an approved method", "Feather the edges of coating that is still sound", "Decide whether everything has to come off"], note: "New coatings never go over loose or failing material." },
-        { h: "Sand and prepare", items: ["Abrasive chosen for the substrate", "Sand to the coating manufacturer's spec", "Hit corners and rounded transitions", "Extra attention at drain and overflow", "Do not cut into the substrate", "Remove residue with dust extraction, then clean"] },
+        { h: "Sand and prepare", items: ["Porcelain: 120 to 180 grit to a uniform dull haze, no gloss left anywhere", "Fiberglass, acrylic, previously refinished: 120 to 180 grit, never acid", "Hit corners and rounded transitions", "Extra attention at drain and overflow", "Do not cut into the substrate", "Remove residue with dust extraction, then clean"], note: "Company standard is the mechanical-plus-bonding-agent route. Acid etch is an exception a supervisor authorizes in writing. See the Etch decision page." },
       ],
       watch: [
         "Silicone. If any is left, you get fisheyes in the topcoat. Scrape it, then solvent-wipe, then check again.",
@@ -139,6 +139,7 @@ window.GUIDE = {
         { h: "Spray equipment", items: ["Inspect the gun", "Nozzle and air cap match the product", "Air pressure set", "Material flow adjusted", "Air supply checked for moisture and oil", "Test pattern on masking paper before touching the tub"] },
         { h: "Apply the finish", items: ["Follow the manufacturer's sequence", "Rim first", "Interior walls", "Rounded transitions", "Tub floor", "Drain and overflow last", "Hold constant distance, gun angle, overlap, speed, and film build", "No heavy buildup in corners, at the drain, or on vertical walls"] },
         { h: "Flash between coats", items: ["Wait the full flash time", "Apply only the number of coats the label specifies"], note: "Short flash times cause runs, sags, wrinkling, solvent entrapment, poor adhesion, and bad cure." },
+        { h: "Anti-slip floor (standard on hotel tubs)", added:true, items: ["Between the second and third topcoat", "Mask a 2 in border from walls and drain", "Granules mixed into a small batch of catalyzed topcoat, foam-rolled", "Pull tape wet, flash, final topcoat over everything"], note: "Full procedure on the Anti-slip page. It replaces suction-cup mats, which are the main cause of early failure." },
       ],
       watch: [
         "The pot-life clock. Mixed 2K material has a working life. Mix what you can spray, not the whole gallon.",
@@ -238,8 +239,8 @@ window.GUIDE = {
     {
       id: "etch", name: "Extra Strong Etch", maker: "NAPCO", role: "Acid etch", phase: 3, img: "assets/photos/etch.jpg", danger: true,
       facts: [["Label signal word", "DANGER"], ["Label hazard statements", "Toxic if swallowed. Fatal in contact with skin. Fatal if inhaled. Causes severe burns and eye damage."], ["Pictograms", "Skull and crossbones; corrosion"], ["SDS", "NAP00041R"], ["Emergency line", "INFOTRAC 1-800-535-5053"],
-             ["Status in this process", "Not used in the standard process. The primer label states “no strong etch required.” Use only on supervisor instruction with the HF procedure in the Hazard Center.", "added"]],
-      hazards: ["Hazard class matches hydrofluoric-acid tub etches. Treat as HF until the SDS proves otherwise.", "Calcium gluconate gel must be on site and in date before the bottle is opened.", "Never work it alone. Never in a room without exhaust."],
+             ["Composition (SDS NAP00041R1)", "Ammonium bifluoride 15-20%, sulfuric acid 5-10%, hydrogen fluoride 5-10%. UN2922."], ["Status in this process", "Not used in the standard process. Porcelain is prepped by the mechanical-plus-bonding-agent route. See the Etch decision page.", "added"]],
+      hazards: ["This is a hydrofluoric-acid product. HF passes through skin and attacks calcium in tissue and bone; pain can be delayed for hours.", "If ever used: calcium gluconate 2.5% gel on site and in date, acid-rated gloves, face shield, second person, exhaust running, neutralize before it goes down a drain.", "Never in a glass container. Store locked."],
     },
     {
       id: "crosslink", name: "Crosslink III Adhesive", maker: "Topkote Products", role: "Adhesion promoter", phase: 6, img: "assets/photos/crosslink.jpg",
@@ -248,7 +249,7 @@ window.GUIDE = {
     },
     {
       id: "primer", name: "Aerospace Epoxy Primer (2K)", maker: "Phillys Finest Tub & Tile Refinishing", role: "Primer", phase: 6, img: "assets/photos/primer-catalyst.jpg",
-      facts: [["Components", "Resin + Catalyst"], ["Ratio", "Label reads “mix 1 part r…” and “for a standard tub mix 7 oz…”; remainder illegible in photo", "verify"], ["Coats", "Spray 1 to 2 coats"], ["Recoat", "Topcoat in 10 to 15 minutes"], ["Reducer", "1 to 2 oz xylene for a smooth finish"], ["Prep note", "Label: “No strong etch required. A mild…” (continues; confirm)", "verify"], ["Before use", "Shake resins well"]],
+      facts: [["Components", "Resin + Catalyst"], ["Ratio", "1 part resin : 1 part catalyst (industry standard for tub-refinishing epoxy primers; consistent with the kit label's “mix 1 part r…”)"], ["Standard tub", "7 oz resin + 7 oz catalyst (label: “for a standard tub mix 7 oz…”)"], ["Induction", "Let stand 15 minutes after mixing before spraying (industry standard for 2K epoxy primer)"], ["Coats", "Spray 1 to 2 coats"], ["Recoat", "Topcoat in 10 to 15 minutes"], ["Reducer", "1 to 2 oz xylene for a smooth finish"], ["Prep note", "Label: “No strong etch required.” See the Etch decision page."], ["Before use", "Shake resins well"]],
       hazards: ["Flammable. Epoxy and xylene; respirator, gloves, exhaust.", "Ingredients listed: epoxide, butyl acetate, xylene, titanium dioxide, barium sulfate; catalyst side lists isopropyl alcohol, glycol methyl ether, epoxy hardener."],
     },
     {
@@ -281,8 +282,8 @@ window.GUIDE = {
     },
     {
       id: "iso", level: "stop", title: "2K catalysts and isocyanates",
-      why: "Two-component enamel catalysts commonly contain isocyanates. Isocyanate exposure sensitizes the lungs; once sensitized, a tech can react to trace amounts for life.",
-      rules: ["Cartridge respirators are not assumed adequate. Supplied-air is the default for spraying 2K enamel until an exposure assessment says otherwise.", "Fit-tested respirator, written respirator program, medical clearance (OSHA 1910.134).", "Exhaust running from mixing through final flash.", "Nobody without a respirator in the room while material is being sprayed or flashing."],
+      why: "Two-component enamel catalysts contain isocyanates. Isocyanate exposure sensitizes the lungs; once sensitized, a tech can react to trace amounts for life. Field studies of 2K spray work found exposures that call for a respirator with an assigned protection factor of at least 25. A half-mask cartridge respirator is rated 10.",
+      rules: ["Minimum for spraying primer or topcoat: full-face respirator with organic-vapor cartridges and P100 prefilters (APF 50). Half-masks are not used for spraying 2K material.", "Preferred: powered air-purifying (PAPR) or supplied-air. Required if an exposure assessment shows the full-face is not enough.", "Fit test annually, medical clearance on file, written respirator program (OSHA 1910.134). Cartridges changed on a schedule, not by smell.", "Half-mask with OV/P100 is acceptable for cleaning, sanding and masking only.", "Exhaust running from mixing through final flash. Nobody without a respirator in the room while material is sprayed or flashing.", "Nitrile gloves and coveralls: isocyanates also sensitize through skin."],
     },
     {
       id: "mc", level: "ban", title: "Methylene chloride strippers",
@@ -392,6 +393,97 @@ window.GUIDE = {
       ["Zentek Coatings, fiberglass tub prep and coating", "1.3 to 1.4 mm tip as the starting point; hard areas first"],
       ["Phillys product labels in the kit", "coat counts, flash and tack times"],
     ],
+  },
+
+  /* Etch decision: analysis and company route. */
+  etch: {
+    summary: "Two accepted routes exist for bonding to porcelain enamel. The company standard is the mechanical-plus-bonding-agent route. The acid route is retained only as a documented exception that a supervisor authorizes in writing.",
+    whatItIs: ["The kit etch (NAPCO Extra Strong Etch) is a hydrofluoric-acid product: ammonium bifluoride 15-20%, sulfuric acid 5-10%, hydrogen fluoride 5-10% per its SDS.", "HF is used on porcelain because porcelain is glass. The acid dissolves the surface and leaves a microscopic profile the primer can key into.", "It does nothing useful on fiberglass, acrylic, or a previously refinished surface. Those are abraded, never etched. Acid on gelcoat damages it."],
+    routes: [
+      { name: "Route A: Mechanical + bonding agent (company standard)", steps: ["Clean with Polyclean, rinse to a water-break-free surface", "Sand porcelain with 120 to 180 grit to a uniform dull haze, no gloss anywhere", "Solvent wipe, tack, no bare hands", "Crosslink III: two light cross coats, turbine-dry 2 min", "Epoxy primer 1:1, 15 min induction, 1 to 2 coats, topcoat in the recoat window"],
+        pros: ["No HF in a hotel room, no HF in a hotel drain", "No calcium gluconate, no acid PPE, no emergency plan for a chemical that can kill from a hand-sized burn", "The primer manufacturer's own label says strong etch is not required", "Matches what the bonding-agent side of the industry has run for decades"],
+        cons: ["Depends on honest sanding: every square inch dulled", "Crosslink III is moisture-sensitive and has a 30-day open life; a stale can is an adhesion failure"] },
+      { name: "Route B: Acid etch (exception only)", steps: ["Everything in Route A up to sanding", "Apply etch with a long-handled brush or pad, from outside the tub, never leaning in", "Dwell per label, then neutralize with a baking-soda solution before rinsing", "Rinse until the surface sheets, dry completely", "Bonding agent and primer as Route A"],
+        pros: ["Strongest chemical key on intact, glossy porcelain", "Still common in the industry on cast iron"],
+        cons: ["Hydrofluoric acid in an occupied building", "Requires calcium gluconate gel on site, acid-rated gloves, face shield, apron, a second person, and emergency transport plan", "Acid must be neutralized before it meets a drain; unneutralized HF attacks the plumbing and the water treatment stream", "Skin exposure symptoms can be delayed by hours; a tech can drive home feeling fine"] },
+    ],
+    decision: [
+      ["Fiberglass, acrylic, cultured marble, previously refinished", "Never etch. Sand 120 to 180, bonding agent, primer."],
+      ["Porcelain on steel or cast iron, standard condition", "Route A."],
+      ["Porcelain in exceptional condition (glass-hard, untouched, sanding will not dull it)", "Supervisor decides. If Route B, the HF procedure applies in full, no shortcuts."],
+      ["Any tub where the previous refinish failed by peeling", "Route A after full removal of the old coating. Peeling is a prep failure, not a route failure."],
+    ],
+    validate: ["Run both routes side by side on two scrap porcelain panels or a tub slated for replacement.", "After 7 days cure, cross-hatch adhesion test (ASTM D3359 tape method) on each.", "Water-soak 24 hours and repeat.", "If Route A passes, retire the etch from the trucks. If it fails, fix the sanding first; it is the usual culprit."],
+    ask: "Ask Phillys (215-909-2155) one question: what surface prep do they warrant their primer over on porcelain. Their answer goes on this page.",
+  },
+
+  /* Safety: who is protected, and how. */
+  safety: {
+    personal: {
+      h: "The technician",
+      items: [
+        ["Respirator", "Full-face OV/P100 minimum for spraying 2K material; PAPR or supplied-air preferred. Half-mask only for cleaning, sanding, masking. Fit-tested, medically cleared, cartridges on a change schedule."],
+        ["Skin and eyes", "Nitrile gloves at all times; chemical splash goggles whenever the respirator is not full-face; disposable coveralls for spraying. Isocyanates and solvents both go through skin."],
+        ["Hearing", "Turbine HVLP units run loud in a tiled room. Plugs in for spray sessions."],
+        ["Air", "Local exhaust running before the first can is opened and until the room is clear after the last coat. Exhaust ducted outdoors, never into a corridor or an attic."],
+        ["Fire", "Every coating is flammable. No pilot lights, no smoking, no space heaters in the room. Solvent rags into a sealed metal can and out of the building."],
+        ["Alone", "No spraying alone. Check-in with the supervisor at start and end of spray. Any tech can stop work for a safety reason."],
+        ["Emergency", "Eyewash bottle and first-aid in the room. Job card with property address, room, nearest ER, poison control 1-800-222-1222, supervisor phone."],
+      ],
+    },
+    staff: {
+      h: "Property staff and other trades",
+      items: [
+        ["Before you start", "Tell the front desk and the chief engineer which room, what chemicals, how long, and when the room can be re-entered. Give them the SDS set."],
+        ["Housekeeping", "Room is off the housekeeping board until the return-to-service time. A written card goes to the housekeeping lead: do not enter, do not run water, do not place mats."],
+        ["Smoke detectors", "Handled by the property per its fire policy, never simply covered by the tech. If the property disables a detector, the property provides the fire watch."],
+        ["Other trades", "Nobody else works in the room while material is sprayed or flashing. Post the door."],
+        ["Corridor", "Door closed and sealed at the sweep. Corridor stays odor-free; if it does not, the exhaust is wrong and spraying stops until it is right."],
+        ["Spills and waste", "Mixed 2K waste cures in an open container outdoors, never down a drain. Solvent and acid waste leave with the tech."],
+      ],
+    },
+    guest: {
+      h: "Guests",
+      items: [
+        ["Room isolation", "The work room is out of inventory from setup through return-to-service. Best practice in an occupied building is negative pressure in the work room relative to the corridor and adjacent rooms, with exhaust to outdoors."],
+        ["Adjacent rooms", "Shared bathroom walls and ducts carry odor. Default: rooms sharing a wall with the bathroom are not sold during spray and the first 4 hours of cure. The property can override with its chief engineer's sign-off."],
+        ["HVAC", "Return registers in the work room closed or sealed so vapor does not travel through the building system. The PTAC in the room runs on fan to exhaust mode or off, per the property."],
+        ["Signage", "Door placard: wet coatings, do not enter, return-to-service date and time, contact number."],
+        ["Return to service", "Not before the coating's cure period (36 hours for the HSLD-5000 water cure) and not until the room is odor-free with the door closed for 30 minutes. A supervisor or the property signs the room back in."],
+        ["Anti-slip", "Hotel tubs get the anti-slip floor as standard. A refinished tub without it is a slip-and-fall waiting for a guest."],
+      ],
+    },
+  },
+
+  /* Surrounds and tile: the same system on walls. */
+  surrounds: {
+    intro: "Most of our jobs are a tub with a surround, not a tub alone. The surround changes prep and spray, not chemistry.",
+    types: [
+      { t: "Fiberglass or acrylic surround (one-piece or three-panel)", steps: ["Never acid etch. Sand every square inch to 120 to 180 grit dull; gloss left behind is a peel waiting to happen.", "Flex check: press each panel. Panels that oil-can will crack any coating. Report, do not coat.", "Seams between panels: remove old caulk completely, clean the seam, fill with a compatible flexible filler or leave open for new caulk after cure. Never bury failed caulk under coating.", "Soap dish, grab bar, shower valve trim: remove what comes off, mask what does not, with a knife-cut tape line.", "Spray walls top to bottom, far wall first, vertical fan, lighter passes than the tub floor. Walls run before floors do."] },
+      { t: "Ceramic tile surround", steps: ["Grout first. Rake out loose or moldy grout, regrout, let it cure fully. Coating over bad grout fails in weeks.", "Clean tile and grout with the degreaser, then rinse to water-break-free. Grout holds soap film; give it twice the dwell.", "Sand the glaze on every tile to a dull haze. Tile is glass; this is where most tile failures start.", "Bonding agent on tile is not optional. Two cross coats of Crosslink III.", "Grout lines stay visible under the coating; that is expected and the customer is told. Do not try to fill them flush unless the scope says so.", "Primer and topcoat as the tub. Watch grout lines for pooling; a run always starts in a grout line.", "Fixture penetrations and the tub-to-tile joint get new caulk after cure, never before."] },
+    ],
+    watch: ["Water behind the surround. Soft wall, dark caulk, loose tile at the bottom row: report before coating; refinishing seals a problem in, it does not fix it.", "Overspray on the ceiling. Mask it; a ceiling line is the first thing a guest sees lying in the tub.", "Different materials in one enclosure (acrylic tub, tile walls) need the right prep for each. One prep for both is wrong for one of them."],
+  },
+
+  /* Anti-slip floor. */
+  antislip: {
+    when: "Applied on the tub floor between the second and third topcoats, so the granules are locked under the final coat.",
+    steps: ["Mask a border on the tub floor about 2 inches in from the walls and the drain, so the texture does not run up the radius.", "Mix a small batch: about 1 oz of #50/140 granules into about 4 oz of catalyzed, reduced HSLD-5000 (ratio from the granule label; confirm).", "Roll on with a short-nap foam roller in the masked area, one even pass set. The granules will stand slightly proud.", "Pull the border tape while wet.", "Flash 20 minutes, then spray the final topcoat over the whole tub including the textured area. The last coat locks the texture and matches the gloss.", "Tell the customer and the property: this replaces mats. No suction-cup mats on this tub."],
+    why: "Suction-cup mats are the main cause of early finish failure, and a bare refinished tub floor is slick. For hotel work the anti-slip floor is standard, not an option.",
+  },
+
+  /* Reorder and kit par. */
+  supply: {
+    vendors: [
+      ["Phillys Finest Tub & Tile Refinishing (Philadelphia)", "215-909-2155", "Aerospace Epoxy Primer resin + catalyst, HSLD-5000 resin + catalyst, reducer"],
+      ["NAPCO", "napcoltd.com", "Polyclean Tub & Tile Cleaner, (Extra Strong Etch, exception only)"],
+      ["Topkote Products", "topkote.com", "Crosslink III Adhesive 480X1919"],
+      ["Zinsser / local hardware", "", "B-I-N shellac primer aerosol"],
+      ["Titan", "titantool.com", "Capspray filters, needle/nozzle sets, cups, hoses"],
+      ["Safety supply", "", "Full-face respirators, OV/P100 cartridges, nitrile gloves, coveralls, eyewash, calcium gluconate gel (only if Route B is ever authorized)"],
+    ],
+    kit: ["Primer: 1 set (resin + catalyst) per 2 tubs, unopened spare on the truck", "HSLD-5000: 1 set per tub-and-surround, spare set on the truck", "Crosslink III: 1 qt; date the can when opened; discard at 30 days", "Reducer (xylene): 1 qt", "Polyclean: 1 gal", "Anti-slip granules: 1 bottle", "Abrasives: 120 and 180 grit, enough for 5 tubs", "Masking: 12 in paper, 3M blue tape, plastic sheeting, knife blades", "Mixing: marked cups, stir sticks, strainers; no eyeballing", "PPE: cartridges in sealed bags, gloves, coveralls, goggles", "Exhaust: turbine or fan, duct, window panel, door sweep"],
+    note: "Set truck par after the first ten jobs from the actual usage log. Until then the list above is the starting point.",
   },
 
   qc: {

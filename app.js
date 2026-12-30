@@ -15,7 +15,7 @@
     return n;
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const tag = kind => el('span', {class:'tag '+kind}, kind === 'added' ? 'added in review' : 'verify');
+  const tag = kind => el('span', {class:'tag '+kind}, kind === 'added' ? 'best practice' : 'verify');
   const icon = {
     eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     cam: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -37,6 +37,63 @@
       img ? el('img', {src: img, alt: fig.cap, loading:'lazy'}) : el('div', {class:'art'}, 'illustration slot · generate from prompt'),
       el('figcaption', {}, el('span', {}, fig.cap), btn),
       pre);
+  }
+
+  const hero = (eyebrow, title, lede, extra) => el('section', {class:'phase-hero'}, el('div', {class:'wrap'}, el('div', {class:'eyebrow'}, eyebrow), el('h2', {}, title),
+      el('p', {class:'lede', style:'font-size:1.05rem;color:var(--ink-2);max-width:66ch'}, lede, extra || null)));
+  const panel = (title, ...kids) => el('div', {class:'panel'}, el('h3', {}, title), ...kids);
+  const kv = rows => el('dl', {class:'read kv'}, rows.map(([k,d]) => [el('dt', {}, k), el('dd', {}, d)]));
+
+  function etch(){
+    const E = G.etch; const v = el('div');
+    v.append(hero('Decision record', 'Etch decision', E.summary, tag('added')));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      panel('What the bottle is', el('ul', {class:'plain'}, E.whatItIs.map(x => el('li', {}, x)))),
+      panel('Decision by substrate', el('table', {class:'tbl'}, el('tbody', {}, E.decision.map(([a,b]) => el('tr', {}, el('td', {}, a), el('td', {}, b))))))))));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'}, E.routes.map((r,i) => el('div', {class:'panel route' + (i===0 ? ' std' : '')},
+      el('div', {class:'eyebrow'}, i===0 ? 'Company standard' : 'Exception only'), el('h3', {}, r.name),
+      el('ol', {class:'plain'}, r.steps.map(x => el('li', {}, x))),
+      el('h4', {style:'margin-top:14px;color:var(--ok)'}, 'For'), el('ul', {class:'plain'}, r.pros.map(x => el('li', {}, x))),
+      el('h4', {style:'margin-top:14px;color:var(--safety)'}, 'Against'), el('ul', {class:'plain'}, r.cons.map(x => el('li', {}, x)))))))));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      panel('How to settle it with data', el('ol', {class:'plain'}, E.validate.map(x => el('li', {}, x)))),
+      panel('One phone call', el('p', {}, E.ask), el('p', {class:'muted'}, 'Until that answer is on this page, Route A stands as the standard because it is the manufacturer-label reading, the safer process, and the one that keeps HF out of a hotel.'))))));
+    return v;
+  }
+
+  function safety(){
+    const S = G.safety; const v = el('div');
+    v.append(hero('Who is protected', 'Safety: personal, staff, guest', 'Three groups of people are in or near every job. Each one gets its own rules. The Hazard Center lists the chemicals; this page lists the people.', tag('added')));
+    [S.personal, S.staff, S.guest].forEach(grp => v.append(el('section', {class:'block'}, el('div', {class:'wrap'},
+      el('div', {class:'sec-head'}, el('div', {}, el('h2', {}, grp.h))),
+      el('div', {class:'panel'}, kv(grp.items))))));
+    return v;
+  }
+
+  function surrounds(){
+    const R = G.surrounds; const v = el('div');
+    v.append(hero('Beyond the tub', 'Surrounds and tile', R.intro, tag('added')));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'}, R.types.map(t => panel(t.t, el('ol', {class:'plain'}, t.steps.map(x => el('li', {}, x)))))))));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'watch'}, el('h4', {html: icon.warn + ' What to watch for'}), el('ul', {}, R.watch.map(x => el('li', {}, x)))))));
+    return v;
+  }
+
+  function antislip(){
+    const A = G.antislip; const v = el('div');
+    v.append(hero('Phase 7 detail', 'Anti-slip floor', A.why, tag('added')));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      panel('Procedure', el('p', {class:'muted'}, A.when), el('ol', {class:'plain'}, A.steps.map(x => el('li', {}, x)))),
+      el('div', {}, el('img', {src:'assets/photos/antislip.jpg', alt:'Anti-slip granules bottle', style:'border-radius:10px;box-shadow:var(--shadow);width:100%;max-height:420px;object-fit:cover'}))))));
+    return v;
+  }
+
+  function supply(){
+    const U = G.supply; const v = el('div');
+    v.append(hero('Reorder', 'Suppliers and truck kit', U.note, tag('added')));
+    v.append(el('section', {class:'block'}, el('div', {class:'wrap'}, el('div', {class:'two'},
+      panel('Vendors', el('table', {class:'tbl'}, el('thead', {}, el('tr', {}, el('th', {}, 'Vendor'), el('th', {}, 'Contact'), el('th', {}, 'What'))), el('tbody', {}, U.vendors.map(r => el('tr', {}, r.map(c => el('td', {}, c))))))),
+      panel('Truck kit, per job', el('ul', {class:'plain'}, U.kit.map(x => el('li', {}, x))))))));
+    return v;
   }
 
   /* ---------- views ---------- */
@@ -72,7 +129,7 @@
       el('div', {class:'sec-head'}, el('div', {}, el('div', {class:'eyebrow'}, 'Reference'), el('h2', {}, 'The rest of the kit')),
         el('p', {}, 'Everything a tech should be able to pull up in the room, on a phone, with gloves on.')),
       el('div', {class:'phasemap'},
-        [['#technique','Spray technique','The six controls, the tub sequence, the drills'],['#products','Product system','Mix ratios, flash, cure, read off the labels'],['#hazards','Hazard center','What can hurt you, and the rule for each'],['#defects','Defect library','Name it, find the cause, fix it'],['#qc','Final QC','18 points, split into finish and return-to-service'],['#care','Customer care','The handoff card'],['#phase-12','Job record','What closes a job']]
+        [['#technique','Spray technique','The six controls, the tub sequence, the drills'],['#safety','Safety','Personal, staff, guest: who is protected and how'],['#etch','Etch decision','Why porcelain is sanded and bonded, not acid-etched'],['#surrounds','Surrounds and tile','Fiberglass panels and ceramic tile walls'],['#antislip','Anti-slip floor','Standard on hotel tubs'],['#supply','Suppliers and kit','Who to call and what rides on the truck'],['#products','Product system','Mix ratios, flash, cure, read off the labels'],['#hazards','Hazard center','What can hurt you, and the rule for each'],['#defects','Defect library','Name it, find the cause, fix it'],['#qc','Final QC','18 points, split into finish and return-to-service'],['#care','Customer care','The handoff card'],['#phase-12','Job record','What closes a job']]
         .map(([h,t,d]) => el('a', {href:h}, el('span', {class:'t'}, t), el('span', {class:'e', style:'margin-top:4px;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.82rem'}, d)))))));
     return v;
   }
@@ -132,6 +189,7 @@
     v.append(el('section', {class:'phase-hero'}, el('div', {class:'wrap'}, el('div', {class:'eyebrow', style:'color:var(--safety)'}, 'Read before your first job'), el('h2', {}, 'Hazard center'),
       el('p', {class:'lede', style:'font-size:1.05rem;color:var(--ink-2);max-width:66ch'}, 'Refinishing has killed people, and not in exotic ways: a closed bathroom, a strong chemical, nobody else around. Every rule here traces back to a real incident or a real product label in our kit.'))));
     v.append(el('section', {class:'block'}, el('div', {class:'wrap'},
+      el('div', {style:'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px'}, el('a', {class:'btn ghost', href:'#safety'}, 'Safety by person: tech, staff, guest →'), el('a', {class:'btn ghost', href:'#etch'}, 'Etch decision →')),
       el('div', {class:'haz-list'}, G.hazards.map(h => el('div', {class:'hz ' + h.level},
         el('div', {class:'lvl'}, h.level === 'stop' ? 'Stop & call' : h.level === 'ban' ? 'Banned' : 'Caution'),
         el('div', {}, el('h3', {}, h.title, h.added ? tag('added') : null), el('p', {class:'why'}, h.why), el('ol', {}, h.rules.map(r => el('li', {}, r))))))),
@@ -270,7 +328,7 @@
   }
 
   /* ---------- router ---------- */
-  const routes = { home, products, technique, hazards, defects, qc, care };
+  const routes = { home, products, technique, hazards, safety, etch, surrounds, antislip, supply, defects, qc, care };
   const view = $('#view');
   function render(){
     const h = (location.hash || '#home').slice(1);

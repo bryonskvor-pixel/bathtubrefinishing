@@ -2,7 +2,7 @@
 
 Company-wide training and standard-operating-procedure site for bathtub refinishing at Finite Reimaging.
 
-**Status:** v0.1 draft for review. Not yet validated against product technical data sheets or by a safety professional.
+**Status:** v0.2 draft. Industry best practice adopted throughout (tagged *best practice* on the page). Still needs: Phillys confirmation of primer ratio and warranted porcelain prep, HSLD-5000 catalyst SDS, safety-professional review of the respirator rule.
 
 ## What's here
 
@@ -20,9 +20,13 @@ Pure static site. No build step. Open `index.html` or serve the folder.
 - `verify: true` / `"verify"` flag — read from a worn or partly illegible label. Shows a **verify** tag. Confirm against the label or TDS before go-live.
 - Every phase has a `fig` with a `prompt`: an image-generation prompt for the illustration that belongs there. Generate, drop the file in `assets/figures/`, and point `img` at it in `app.js`'s `slot()` call.
 
+## Pages
+
+Overview, Phases 1-12, Technique, Products, Hazards, Safety (personal / staff / guest), Etch decision, Surrounds and tile, Anti-slip floor, Suppliers and kit, Defects, Final QC, Care card.
+
 ## Before go-live
 
-1. Confirm primer mix ratio and etch guidance from the actual Phillys labels / TDS.
-2. Pull SDS NAP00041R (Extra Strong Etch) and the HSLD-5000 catalyst SDS; update the Hazard Center.
+1. Phillys (215-909-2155): confirm primer 1:1 and 15-min induction; ask what porcelain prep they warrant the primer over.
+2. HSLD-5000 catalyst SDS from Phillys (etch SDS is done: HF confirmed).
 3. Safety review of the respirator rule by a qualified person.
 4. Add the countertop procedure (not yet written).

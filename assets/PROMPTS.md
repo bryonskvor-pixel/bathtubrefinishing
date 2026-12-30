@@ -19,6 +19,8 @@ Rejected: second water-break variant with hands (check marks reversed).
 
 ## Prompts
 
+(Remaining: Phase 1, Phase 4, Phase 6. The others are done.)
+
 ### Phase 1: Initial Job Inspection
 
 **File:** `01-inspection.png`  
