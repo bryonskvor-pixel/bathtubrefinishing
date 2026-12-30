@@ -9,10 +9,12 @@ Company-wide training and standard-operating-procedure site for bathtub refinish
 - `index.html` — shell and navigation
 - `content.js` — all content: 12 phases, product system, hazards, defect library, QC checklist. Edit this file to change what the site says.
 - `app.js` — rendering and hash routing (`#home`, `#phase-1` … `#phase-12`, `#products`, `#hazards`, `#defects`, `#qc`, `#care`)
+- `content.es.js` — full Spanish translation of the content model (same shape as content.js). Edit both when content changes.
+- `ui.es.js` — Spanish UI strings, keyed by the English string. Missing keys fall back to English.
 - `styles.css` — design tokens and layout (light and dark)
 - `assets/photos/` — optimized field photos of the kit and finished work
 
-Pure static site. No build step. Open `index.html` or serve the folder.
+Bilingual: EN/ES toggle in the header, remembered per browser. Pure static site. No build step. Open `index.html` or serve the folder.
 
 ## Conventions in the content
 

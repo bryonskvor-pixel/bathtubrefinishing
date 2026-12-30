@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refinishing Field Guide · Finite Reimaging</title>
-<meta name="claude:search" content="Training and standard-operating-procedure website for bathtub refinishing crews. Twelve work phases with hold points, a product system page read from the kit labels, a hazard center, a defect library, an interactive final QC checklist, and a customer care card. Looks like a printed field manual: porcelain-white paper, navy type, one teal accent. Also called the refinishing SOP, reglazing guide, or tub refinishing playbook.">
+<meta name="claude:search" content="Bilingual English and Spanish training and standard-operating-procedure website for bathtub refinishing crews. Twelve work phases with hold points, a product system page read from the kit labels, a hazard center, a defect library, an interactive final QC checklist, and a customer care card. Looks like a printed field manual: porcelain-white paper, navy type, one teal accent. Also called the refinishing SOP, reglazing guide, or tub refinishing playbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,19 +15,20 @@
   <div class="wrap">
     <a class="brand" href="#home">
       <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M5 11V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
-      <span><b>Refinishing Field Guide</b><small>Finite Reimaging · SOP</small></span>
+      <span><b data-i18n="Refinishing Field Guide">Refinishing Field Guide</b><small>Finite Reimaging · SOP</small></span>
     </a>
     <nav class="main">
-      <a href="#home">Overview</a>
-      <a href="#phase-1">Phases</a>
-      <a href="#technique">Technique</a>
-      <a href="#products">Products</a>
-      <a class="haz" href="#hazards">Hazards</a>
-      <a href="#safety">Safety</a>
-      <a href="#defects">Defects</a>
-      <a href="#qc">Final QC</a>
-      <a href="#care">Care card</a>
+      <a href="#home" data-i18n="Overview">Overview</a>
+      <a href="#phase-1" data-i18n="Phases">Phases</a>
+      <a href="#technique" data-i18n="Technique">Technique</a>
+      <a href="#products" data-i18n="Products">Products</a>
+      <a class="haz" href="#hazards" data-i18n="Hazards">Hazards</a>
+      <a href="#safety" data-i18n="Safety">Safety</a>
+      <a href="#defects" data-i18n="Defects">Defects</a>
+      <a href="#qc" data-i18n="Final QC">Final QC</a>
+      <a href="#care" data-i18n="Care card">Care card</a>
     </nav>
+    <button id="langbtn" class="langbtn" type="button" aria-label="Cambiar idioma / Switch language">ES</button>
   </div>
 </header>
 
@@ -35,12 +36,14 @@
 
 <footer>
   <div class="wrap">
-    <span>Refinishing Field Guide · Finite Reimaging · draft for review. Labels and technical data sheets govern where this page and a label disagree.</span>
-    <span>Items marked <span class="tag added">best practice</span> were added to the original SOP draft from industry practice and adopted as standard. Items marked <span class="tag verify">verify</span> were read from a worn label.</span>
+    <span data-i18n="Refinishing Field Guide · Finite Reimaging · draft for review. Labels and technical data sheets govern where this page and a label disagree.">Refinishing Field Guide · Finite Reimaging · draft for review. Labels and technical data sheets govern where this page and a label disagree.</span>
+    <span><span data-i18n="Items marked">Items marked</span> <span class="tag added" data-i18n="best practice">best practice</span> <span data-i18n="were added to the original SOP draft from industry practice and adopted as standard. Items marked">were added to the original SOP draft from industry practice and adopted as standard. Items marked</span> <span class="tag verify" data-i18n="verify">verify</span> <span data-i18n="were read from a worn label.">were read from a worn label.</span></span>
   </div>
 </footer>
 
 <script src="content.js"></script>
+<script src="content.es.js"></script>
+<script src="ui.es.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
