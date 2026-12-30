@@ -3,7 +3,7 @@
    verify:true = leído de una etiqueta desgastada; confirmar con la etiqueta o la hoja técnica. */
 
 window.GUIDE_ES = {
-  meta: { title: "Guía de Campo de Reacabado", org: "Finite Reimaging", version: "v0.2 borrador", date: "Diciembre 2026" },
+  meta: { title: "Guía de Campo de Reacabado", org: "Finite Reimaging", version: "v0.3 borrador", date: "Diciembre 2026" },
 
   hardStops: [
     { k: "Aire", t: "Sin extracción, no se rocía.", d: "Extracción local con ducto al exterior, cuarto en presión negativa, retorno del aire acondicionado sellado, respirador de cara completa puesto y ajustado. No es negociable, ni para “una manito rápida.”" },
